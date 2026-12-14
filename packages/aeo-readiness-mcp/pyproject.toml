@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aeo-readiness-mcp"
+version = "1.0.0"
+description = "Public-site AI search readiness checks. Requires Node.js 22+ on PATH."
+requires-python = ">=3.9"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = []
+
+[project.scripts]
+aeo-readiness-mcp = "aeo_readiness_mcp:main"
+
+[tool.setuptools]
+packages = ["aeo_readiness_mcp"]
+package-dir = {aeo_readiness_mcp = "."}
+
+[tool.setuptools.package-data]
+aeo_readiness_mcp = ["package.json", "src/*.js", "SKILL.md"]

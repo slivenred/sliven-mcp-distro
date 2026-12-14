@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "downscale": { "url": "https://mcp.downscale.net/mcp" }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "net.downscale/image-upscale-mcp",
+  "title": "Downscale Image & Video",
+  "description": "Anonymous image prep and optional Bearer-authenticated Studio 8K image and 4K video upscaling.",
+  "websiteUrl": "https://downscale.net/",
+  "version": "1.0.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@downscale/mcp-client",
+      "version": "1.0.0",
+      "transport": { "type": "stdio" }
+    }
+  ],
+  "remotes": [
+    { "type": "streamable-http", "url": "https://mcp.downscale.net/mcp" },
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.downscale.net/v2/studio",
+      "headers": [
+        {
+          "name": "Authorization",
+          "isRequired": true,
+          "isSecret": true,
+          "description": "Supply Bearer followed by your Studio access token. Tool calls may spend credits."
+        }
+      ]
+    }
+  ]
+}

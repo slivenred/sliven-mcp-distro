@@ -1,0 +1,9 @@
+{
+  "name": "downscale-mcp",
+  "version": "1.0.0",
+  "description": "Connect Cursor to Downscale anonymous image preparation.",
+  "author": { "name": "Sliven" },
+  "homepage": "https://downscale.net/",
+  "license": "MIT",
+  "mcpServers": "./.mcp.json"
+}

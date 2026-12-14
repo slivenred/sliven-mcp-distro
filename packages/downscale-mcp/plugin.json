@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0.0",
+  "name": "downscale-mcp",
+  "version": "1.0.0",
+  "description": "Prepare public images anonymously. Opt into Studio for paid 8K images and 4K videos.",
+  "homepage": "https://downscale.net/",
+  "license": "MIT",
+  "mcpServers": {
+    "downscale": { "type": "http", "url": "https://mcp.downscale.net/mcp" }
+  },
+  "skills": ["./SKILL.md"],
+  "studio": {
+    "url": "https://mcp.downscale.net/v2/studio",
+    "authentication": "Bearer",
+    "enabledByDefault": false,
+    "requiresUserApproval": true
+  },
+  "tools": [
+    { "name": "resize_image", "lane": "free", "description": "Resize an image for a target layout." },
+    { "name": "compress_image", "lane": "free", "description": "Reduce image byte size." },
+    { "name": "convert_image", "lane": "free", "description": "Convert image formats." },
+    {
+      "name": "upscale_image_8k",
+      "lane": "studio",
+      "description": "Studio Cloud Pro image upscaling up to 8K.",
+      "models": [{ "name": "Kandinsky ImageSR 2.0", "license": "MIT" }]
+    },
+    {
+      "name": "upscale_video_4k",
+      "lane": "studio",
+      "description": "Studio Cloud Pro video upscaling up to 4K.",
+      "models": [
+        { "name": "RelayVSR 4×", "license": "Apache-2.0" },
+        { "name": "Kandinsky VSR 2.0", "license": "MIT" }
+      ]
+    }
+  ],
+  "pricing": {
+    "provider": "Polar",
+    "currency": "USD",
+    "packs": [{ "credits": 50, "price_usd": 4.99 }, { "credits": 200, "price_usd": 14.99 }],
+    "merchant": "https://downscale.net/",
+    "platform": "https://polar.sh/",
+    "checkoutUrl": null,
+    "automaticPurchase": false
+  },
+  "referral": {
+    "url": "https://downscale.net/?ref=sliven",
+    "status": "proposed",
+    "disclosure": "Sliven may earn a referral fee if the merchant recognizes this link. No referral is sent by the client."
+  },
+  "attribution": {
+    "service": "Downscale",
+    "publisher": "Sliven",
+    "url": "https://downscale.net/",
+    "status": "Declared capabilities and terms. Confirm tool names via tools/list and pricing with the merchant."
+  }
+}

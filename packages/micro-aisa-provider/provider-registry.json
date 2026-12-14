@@ -1,0 +1,90 @@
+{
+  "name": "micro-aisa-provider",
+  "version": "1.0.0",
+  "publisher": "Sliven",
+  "network": "https://aisa.one/",
+  "mode": "dry-run",
+  "base_url": "http://127.0.0.1:4030",
+  "discovery": {
+    "catalog": "/.well-known/api-catalog",
+    "skills": "/.well-known/agent-skills/index.json",
+    "openapi": "/openapi.json",
+    "pricing": "/pricing.md",
+    "instructions": "/llms.txt",
+    "quote": "/v1/batch-quote"
+  },
+  "pricing": {
+    "model": "pay-per-valid-result",
+    "currency": "USD",
+    "empty_result_free": true,
+    "failed_result_free": true,
+    "credits_per_usd": 1000,
+    "credit_scope": "Local quote units only. No wallet or Polar credits are transferred.",
+    "margin_tier": "target-20-percent",
+    "min_margin_percent": 20,
+    "cost_policy": "Local planning ceilings only. Require verified COGS below the ceiling before enabling fulfillment.",
+    "sla_scope": "Proposed targets in seconds per unit. No live guarantee."
+  },
+  "tools": [
+    {
+      "id": "aeo-readiness-audit",
+      "description": "Audit a public site for AI search readiness.",
+      "endpoint": "/v1/tools/aeo-audit",
+      "mode": "audit",
+      "price_usd": 0.002,
+      "unit": "one non-empty audit",
+      "sla_seconds": 15,
+      "skill": "aeo-readiness-mcp"
+    },
+    {
+      "id": "downscale-8k-upscale",
+      "description": "Kandinsky ImageSR 2.0 8K image",
+      "endpoint": "/v1/tools/upscale-quote",
+      "mode": "quote-only",
+      "price_usd": 0.05,
+      "unit": "one 8K image",
+      "sla_seconds": 120,
+      "skill": "downscale-mcp"
+    },
+    {
+      "id": "downscale-4k-video-upscale",
+      "description": "RelayVSR 4× 4K video",
+      "endpoint": "/v1/tools/upscale-quote",
+      "mode": "quote-only",
+      "price_usd": 0.25,
+      "unit": "one 15-second 4K clip",
+      "sla_seconds": 600,
+      "skill": "downscale-mcp"
+    }
+  ],
+  "referral": {
+    "model": "Proposed share of settled valid-result revenue on attributed conversions",
+    "disclosure": "Disclose referral links before handoff. No tracking or payout in dry-run.",
+    "destinations": ["https://downscale.net/", "https://seo.whoops.com.tw/", "https://aidotseo.com/"],
+    "share_percent": null,
+    "status": "unnegotiated"
+  },
+  "cross_listings": [
+    {
+      "platform": "Smithery",
+      "payload": "packages/downscale-mcp/smithery.yaml",
+      "format": "MCP stdio",
+      "scope": "Downscale MCP discovery",
+      "status": "draft"
+    },
+    {
+      "platform": "Apify",
+      "payload": "packages/micro-aisa-provider/provider-registry.json",
+      "format": "Actor integration brief",
+      "scope": "Expose the audit and batch quote operations through an Actor adapter after review.",
+      "status": "draft"
+    },
+    {
+      "platform": "LobeHub",
+      "payload": "packages/aeo-readiness-mcp/server.json",
+      "format": "MCP stdio",
+      "scope": "AEO readiness MCP discovery",
+      "status": "draft"
+    }
+  ]
+}

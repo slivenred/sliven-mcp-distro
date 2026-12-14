@@ -1,0 +1,18 @@
+{
+  "name": "aeo-readiness-mcp",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Read-only public-site AEO audit for AI crawlers, llms.txt, Markdown and structured data.",
+  "license": "MIT",
+  "homepage": "https://seo.whoops.com.tw/",
+  "mcpName": "tw.com.whoops.seo/aeo-readiness-mcp",
+  "engines": { "node": ">=22" },
+  "bin": { "aeo-readiness-mcp": "./src/cli.js" },
+  "exports": {
+    ".": "./src/auditors.js",
+    "./server": "./src/mcpServer.js"
+  },
+  "files": ["src/", "server.json", "SKILL.md", "llms-install.md", ".cursor-plugin/", ".mcp.json"],
+  "scripts": { "test": "node --test test/*.test.mjs" },
+  "keywords": ["mcp", "aeo", "seo", "llms.txt", "robots.txt"]
+}

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "aeo-readiness": {
+      "command": "node",
+      "args": ["${CURSOR_PLUGIN_ROOT}/src/cli.js", "--stdio"]
+    }
+  }
+}

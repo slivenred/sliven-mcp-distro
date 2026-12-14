@@ -1,0 +1,8 @@
+{
+  "name": "Downscale",
+  "description": "Prepare images from approved public URLs using the anonymous Downscale service.",
+  "url": "https://mcp.downscale.net/mcp",
+  "transport": "streamable-http",
+  "authentication": "none",
+  "homepage": "https://downscale.net/"
+}

@@ -1,0 +1,9 @@
+{
+  "name": "aeo-readiness-mcp",
+  "version": "1.0.0",
+  "description": "Read-only AEO checks for a public URL or supplied data.",
+  "license": "MIT",
+  "author": { "name": "Sliven" },
+  "homepage": "https://seo.whoops.com.tw/",
+  "mcpServers": "./.mcp.json"
+}

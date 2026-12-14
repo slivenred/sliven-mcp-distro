@@ -1,0 +1,122 @@
+{
+  "version": "1.0.0",
+  "telemetry": {
+    "source": "GoSailGlobal",
+    "basis": "User-supplied summary of 17-channel install telemetry. Raw counts, sampling window and attribution were not provided.",
+    "reported_channels": 17,
+    "distribution_groups": 12
+  },
+  "channels": [
+    {
+      "id": "github", "name": "GitHub", "tier": "S",
+      "target": "https://github.com/",
+      "auth": "Repository maintainer",
+      "payload": "README.md",
+      "artifacts": ["package.json", "packages/aeo-readiness-mcp/README.md", "packages/downscale-mcp/README.md"],
+      "command": "git status --short --untracked-files=all",
+      "handoff": "Review this entire source tree for the verified owner repository. No remote is assumed."
+    },
+    {
+      "id": "package-registries", "name": "npm & PyPI", "tier": "S",
+      "target": "https://www.npmjs.com/",
+      "additionalTargets": ["https://pypi.org/"],
+      "auth": "npm package and scope owners plus PyPI project owner or trusted publisher",
+      "payload": "packages/aeo-readiness-mcp/package.json",
+      "artifacts": ["packages/downscale-mcp/package.json", "packages/aeo-readiness-mcp/pyproject.toml", "packages/aeo-readiness-mcp/__init__.py"],
+      "command": "npm pack --dry-run --offline --ignore-scripts ./packages/aeo-readiness-mcp ./packages/downscale-mcp && python3 -B packages/aeo-readiness-mcp/__init__.py --help",
+      "handoff": "Review both npm tarball lists and build the AEO Python wheel in the release environment."
+    },
+    {
+      "id": "clawhub", "name": "ClawHub", "tier": "A+",
+      "target": "https://clawhub.ai/",
+      "auth": "ClawHub publisher",
+      "payload": "packages/aeo-readiness-mcp/SKILL.md",
+      "artifacts": ["packages/downscale-mcp/SKILL.md"],
+      "command": "cat packages/{aeo-readiness-mcp,downscale-mcp}/SKILL.md",
+      "handoff": "Submit each skill separately after reviewing permissions and public-data boundaries."
+    },
+    {
+      "id": "skills", "name": "skills.sh / agentskills.io", "tier": "A",
+      "target": "https://skills.sh/",
+      "additionalTargets": ["https://agentskills.io/"],
+      "auth": "Public source repository maintainer",
+      "payload": "packages/aeo-readiness-mcp/SKILL.md",
+      "artifacts": ["packages/downscale-mcp/SKILL.md", "packages/aeo-readiness-mcp/llms-install.md", "packages/downscale-mcp/llms-install.md"],
+      "command": "cat packages/{aeo-readiness-mcp,downscale-mcp}/{SKILL.md,llms-install.md}",
+      "handoff": "Expose both skill directories in the public source repository using the Agent Skills format."
+    },
+    {
+      "id": "modelscope", "name": "ModelScope Skill", "tier": "A",
+      "target": "https://modelscope.cn/",
+      "auth": "ModelScope publisher",
+      "payload": "packages/downscale-mcp/SKILL.md",
+      "artifacts": ["packages/aeo-readiness-mcp/SKILL.md"],
+      "command": "cat packages/{downscale-mcp,aeo-readiness-mcp}/SKILL.md",
+      "handoff": "Import the two skill directories as separate listings in the verified publisher account."
+    },
+    {
+      "id": "lobehub", "name": "LobeHub MCP", "tier": "A-",
+      "target": "https://lobehub.com/mcp",
+      "auth": "Directory contributor",
+      "payload": "packages/downscale-mcp/server.json",
+      "artifacts": ["packages/aeo-readiness-mcp/server.json"],
+      "command": "cat packages/{downscale-mcp,aeo-readiness-mcp}/server.json",
+      "handoff": "Review descriptions and import the stdio AEO and anonymous Downscale definitions."
+    },
+    {
+      "id": "dsh", "name": "DeepSeek Harness / DSH", "tier": "A-",
+      "target": "https://www.deepseek.com/",
+      "auth": "Harness operator with verified listing access",
+      "payload": "packages/aeo-readiness-mcp/llms-install.md",
+      "artifacts": ["packages/downscale-mcp/llms-install.md", "packages/aeo-readiness-mcp/server.json", "packages/downscale-mcp/server.json"],
+      "command": "cat packages/{aeo-readiness-mcp,downscale-mcp}/llms-install.md",
+      "handoff": "Verify the DSH intake destination with its operator before importing the installation instructions."
+    },
+    {
+      "id": "mcp-registry", "name": "Official MCP Registry", "tier": "Tier 1 Upstream",
+      "target": "https://registry.modelcontextprotocol.io/",
+      "auth": "Verified DNS namespace and published package ownership",
+      "payload": "packages/aeo-readiness-mcp/server.json",
+      "artifacts": ["packages/downscale-mcp/server.json"],
+      "command": "cat packages/{aeo-readiness-mcp,downscale-mcp}/server.json",
+      "handoff": "Validate namespace ownership, published versions and remotes before upstream registration."
+    },
+    {
+      "id": "openai", "name": "OpenAI ChatGPT Apps & Plugins", "tier": "Tier 2 Official",
+      "target": "https://platform.openai.com/",
+      "auth": "Verified developer organization and app reviewer access",
+      "payload": "packages/downscale-mcp/plugin.json",
+      "artifacts": ["packages/aeo-readiness-mcp/server.json"],
+      "command": "cat packages/downscale-mcp/plugin.json packages/aeo-readiness-mcp/server.json",
+      "handoff": "Use the capability brief for app review. Verify hosted MCP URL, privacy policy and approval UX first."
+    },
+    {
+      "id": "claude", "name": "Claude Connectors Directory", "tier": "Tier 2 Official",
+      "target": "https://claude.ai/",
+      "auth": "Connector owner and directory reviewer access",
+      "payload": "packages/downscale-mcp/claude-connector.json",
+      "artifacts": ["packages/aeo-readiness-mcp/server.json"],
+      "command": "cat packages/downscale-mcp/claude-connector.json packages/aeo-readiness-mcp/server.json",
+      "handoff": "Review anonymous access separately from Studio and verify a public AEO endpoint before submission."
+    },
+    {
+      "id": "aggregators", "name": "Smithery & Glama", "tier": "Tier 3 Aggregator + High-DR Backlink",
+      "target": "https://smithery.ai/",
+      "additionalTargets": ["https://glama.ai/mcp/servers"],
+      "auth": "Smithery publisher and Glama repository owner",
+      "payload": "packages/downscale-mcp/smithery.yaml",
+      "artifacts": ["packages/downscale-mcp/server.json", "packages/aeo-readiness-mcp/server.json"],
+      "command": "cat packages/downscale-mcp/smithery.yaml packages/{aeo-readiness-mcp,downscale-mcp}/server.json",
+      "handoff": "Review the remote definition and public repository metadata for each directory."
+    },
+    {
+      "id": "aisa", "name": "AIsa Provider Network", "tier": "Vertical Micro-AIsa Revenue Channel",
+      "target": "https://aisa.one/",
+      "auth": "Provider approval and separate commercial agreement",
+      "payload": "packages/micro-aisa-provider/provider-registry.json",
+      "artifacts": ["packages/micro-aisa-provider/src/providerServer.js", "packages/micro-aisa-provider/src/catalog.js"],
+      "command": "node --test packages/micro-aisa-provider/test/micro-aisa-provider.test.mjs",
+      "handoff": "Review discovery, pricing, COGS and SLAs. Confirm the integration and settlement contract before onboarding."
+    }
+  ]
+}

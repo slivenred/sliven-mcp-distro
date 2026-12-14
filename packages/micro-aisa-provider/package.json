@@ -1,0 +1,12 @@
+{
+  "name": "micro-aisa-provider",
+  "version": "1.0.0",
+  "description": "Local AIsa provider gateway for AEO audits and media quotes",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "start": "node src/providerServer.js",
+    "test": "node --test"
+  }
+}

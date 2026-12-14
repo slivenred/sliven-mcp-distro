@@ -1,0 +1,17 @@
+{
+  "name": "@downscale/mcp-client",
+  "version": "1.0.0",
+  "description": "Downscale stdio bridge for anonymous image preparation and opt-in Studio upscaling.",
+  "mcpName": "net.downscale/image-upscale-mcp",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://downscale.net/",
+  "engines": { "node": ">=22" },
+  "bin": { "downscale-mcp": "./src/cli.js" },
+  "scripts": { "test": "node --test" },
+  "publishConfig": { "access": "public" },
+  "files": [
+    "src/", "server.json", "plugin.json", ".cursor-plugin/", ".mcp.json",
+    "SKILL.md", "llms-install.md", "claude-connector.json", "smithery.yaml"
+  ]
+}
